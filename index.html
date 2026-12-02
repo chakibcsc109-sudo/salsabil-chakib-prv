@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سلسبيل وبيلا ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial;
+ color:white;
+ text-align:center;
+ background:linear-gradient(135deg,#350b26,#a52d68,#f17a9c);
+ min-height:100vh;
+ overflow-x:hidden;
+}
+header{padding:45px 15px 20px}
+h1{font-size:38px;color:#ffd6e7}
+.card{
+ background:#ffffff20;
+ backdrop-filter:blur(8px);
+ margin:20px auto;
+ padding:25px;
+ width:90%;
+ max-width:550px;
+ border:1px solid #ffffff50;
+ border-radius:22px;
+ box-shadow:0 5px 25px #0003;
+}
+button{
+ background:#ffb6d0;
+ color:#68143b;
+ border:0;
+ border-radius:20px;
+ padding:13px 25px;
+ font-size:16px;
+ cursor:pointer;
+ margin:8px;
+}
+input{
+ padding:12px;
+ border-radius:10px;
+ border:0;
+ max-width:90%;
+}
+.heart{
+ position:fixed;
+ bottom:-30px;
+ animation:float 7s linear infinite;
+ pointer-events:none;
+}
+@keyframes float{
+ to{transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+.message{font-size:20px;line-height:2}
+footer{padding:30px;color:#ffe0ec}
+</style>
+</head>
+<body>
+
+<header>
+<h1>❤️ سلسبيل & بيلا ❤️</h1>
+<p>حكاية جميلة وذكريات لا تُنسى</p>
+</header>
+
+<div class="card">
+<h2>🌹 أهلاً بكِ يا بيلا</h2>
+<p class="message">
+أنتِ إنسانة مميزة، ووجودك يضيف للحياة جمالاً.
+<br>
+ربي يدوم عليكِ الفرحة والابتسامة ❤️
+</p>
+<button onclick="showLove()">رسالة خاصة 💌</button>
+<p id="letter"></p>
+</div>
+
+<div class="card">
+<h2>💌 رسالة من القلب</h2>
+<p class="message">
+سلسبيل، يا أجمل اسم في الحكاية،
+أتمنى لكِ أياماً مليئة بالسعادة،
+وأحلاماً تتحقق واحدة تلو الأخرى.
+<br>
+❤️ ربي يحفظك.
+</p>
+</div>
+
+<div class="card">
+<h2>📸 ذكرياتنا</h2>
+<p>مكان لإضافة صور وذكريات جميلة</p>
+<input type="file" id="photo" accept="image/*">
+<br><br>
+<img id="preview" style="max-width:100%;border-radius:15px;display:none">
+</div>
+
+<div class="card">
+<h2>⏳ عدّاد الذكريات</h2>
+<p>اختار تاريخاً باش نحسبولك الأيام</p>
+<input type="date" id="date">
+<p id="days">اختار التاريخ ❤️</p>
+<button onclick="countDays()">احسب الأيام</button>
+</div>
+
+<footer>
+صُنعت بكل حب ❤️
+<br>
+Salsabil & Bella
+</footer>
+
+<script>
+function showLove(){
+document.getElementById("letter").textContent=
+"يا بيلا، نتمنى نشوفك ديما فرحانة، وتبقى أيامك كلها خير وابتسامة ❤️";
+}
+
+function countDays(){
+let d=document.getElementById("date").value;
+if(!d)return;
+let days=Math.floor((new Date()-new Date(d))/86400000);
+document.getElementById("days").textContent=
+days>=0?"مرّ "+days+" يوم ❤️":"التاريخ مازال ما جاش!";
+}
+
+document.getElementById("photo").onchange=function(e){
+let f=e.target.files[0];
+if(f){
+let img=document.getElementById("preview");
+img.src=URL.createObjectURL(f);
+img.style.display="block";
+}
+};
+
+function heart(){
+let h=document.createElement("div");
+h.className="heart";
+h.textContent=["❤️","💗","💕","🌹"][Math.floor(Math.random()*4)];
+h.style.left=Math.random()*100+"%";
+h.style.fontSize=(18+Math.random()*22)+"px";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),7000);
+}
+setInterval(heart,700);
+</script>
+
+</body>
+</html>
